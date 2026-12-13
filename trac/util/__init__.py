@@ -862,8 +862,24 @@ else:
         return pathlib.Path(filename)
 
 
+def resource_exists(package, filename):
+    return resource_path(package, filename).exists()
+
+
 def resource_filename(package, filename):
     return os.fspath(resource_path(package, filename))
+
+
+def resource_isdir(package, filename):
+    return resource_path(package, filename).is_dir()
+
+
+def resource_listdir(package, filename):
+    return [item.name for item in resource_path(package, filename).iterdir()]
+
+
+def resource_string(package, filename):
+    return resource_path(package, filename).read_bytes()
 
 
 # -- setuptools utils
