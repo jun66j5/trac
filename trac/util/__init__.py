@@ -852,6 +852,9 @@ else:
 
 if _resources:
     def resource_path(package, filename):
+        module = sys.modules.get(package)
+        if module is not None and not hasattr(module, '__path__'):
+            package = module.__package__
         return _resources.files(package).joinpath(filename)
 else:
     def resource_path(package, filename):
