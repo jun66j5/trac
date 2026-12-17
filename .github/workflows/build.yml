@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:  [ubuntu-26.04, macos-26]
+        os:  [ubuntu-26.04, macos-25]
         python-version: ['3.15']
         tests: [functional]
 
@@ -86,12 +86,12 @@ jobs:
         - {os: ubuntu-24.04, python-version: '3.9',  tracdb: ''}
         - {os: ubuntu-24.04, python-version: '3.8',  tracdb: ''}
         - {os: ubuntu-22.04, python-version: '3.7',  tracdb: ''}
-        - {os: macos-26,     python-version: '3.15', tracdb: sqlite,     tests: functional}
-        - {os: macos-26,     python-version: '3.15', tracdb: postgresql}
-        - {os: macos-26,     python-version: '3.15', tracdb: mysql}
-        - {os: macos-26,     python-version: '3.15', tracdb: ''}
-        - {os: macos-26,     python-version: '3.14', tracdb: ''}
-        - {os: macos-26,     python-version: '3.13', tracdb: ''}
+        - {os: macos-25,     python-version: '3.15', tracdb: sqlite,     tests: functional}
+        - {os: macos-25,     python-version: '3.15', tracdb: postgresql}
+        - {os: macos-25,     python-version: '3.15', tracdb: mysql}
+        - {os: macos-25,     python-version: '3.15', tracdb: ''}
+        - {os: macos-25,     python-version: '3.14', tracdb: ''}
+        - {os: macos-25,     python-version: '3.13', tracdb: ''}
 
     env:
       MATRIX_OS: ${{ matrix.os }}
@@ -158,9 +158,9 @@ jobs:
         - {os: ubuntu-24.04, python-version: '3.9'}
         - {os: ubuntu-24.04, python-version: '3.8'}
         - {os: ubuntu-22.04, python-version: '3.7'}
-        - {os: macos-26,     python-version: '3.15'}
-        - {os: macos-26,     python-version: '3.14'}
-        - {os: macos-26,     python-version: '3.13'}
+        - {os: macos-25,     python-version: '3.15'}
+        - {os: macos-25,     python-version: '3.14'}
+        - {os: macos-25,     python-version: '3.13'}
 
     env:
       MATRIX_OS: ${{ matrix.os }}
